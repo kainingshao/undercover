@@ -1,0 +1,16 @@
+// 包子和蒸笼的画法
+const range=n=>[...Array(n).keys()];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const BODY='M50 6C77 6 96 27 96 53C96 80 76 95 50 95C24 95 4 80 4 53C4 27 23 6 50 6Z';
+const PLEAT=range(9).map(k=>{const a=k*.698,p=(r,b,y)=>(50+r*Math.cos(b)).toFixed(1)+' '+(28+r*y*Math.sin(b)).toFixed(1);return`M${p(4,a,.8)}Q${p(15,a+.25,.75)} ${p(25,a+.75,.72)}`}).join('');
+const MOUTH=['M43 77Q50 82 57 77','M44 79H56','M42 80Q46 75 50 79T58 78','M46 79a4 4.5 0 1 0 8 0a4 4.5 0 1 0-8 0','M44 80Q50 74 56 80'];
+const BROW=['M27 47L41 50M73 47L59 50','M28 50Q34 45 41 48M72 50Q66 45 59 48','M28 47H41M59 44L72 48','','M28 51L40 46M72 51L60 46'];
+const FILL=['#b5452f','#3d1424','#fffdf6'];
+const bun=(i,o={})=>{const[dx,dy]=o.look||[3,1],f=o.role;
+  const face=o.dead?'<path d="M30 55l10 10M40 55l-10 10M60 55l10 10M70 55l-10 10" stroke="#2a1310" stroke-width="3.6" stroke-linecap="round"/>':
+    `<ellipse cx="35" cy="61" rx="8.5" ry="9" fill="#fff" stroke="#2a1310" stroke-width="2.6"/><ellipse cx="65" cy="61" rx="8.5" ry="9" fill="#fff" stroke="#2a1310" stroke-width="2.6"/><circle cx="${35+dx}" cy="${61+dy}" r="4.4" fill="#2a1310"/><circle cx="${65+dx}" cy="${61+dy}" r="4.4" fill="#2a1310"/><path d="${BROW[(i*3+i/5|0)%5]}" stroke="#2a1310" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  const top=`<path d="${BODY}" fill="#fff3dc"/><path d="M96 53C96 80 76 95 50 95C29 95 13 86 7 71C24 84 46 86 62 81C81 75 91 59 88 34C93 40 96 47 96 53Z" fill="#e8cda3"/><path d="M12 42C15 28 24 18 35 14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="${PLEAT}" stroke="#d8b684" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="50" cy="28" r="4" fill="#c99f66"/><g fill="#f3a48c" opacity=".75"><ellipse cx="22" cy="73" rx="6" ry="4"/><ellipse cx="78" cy="73" rx="6" ry="4"/></g>${face}<path d="${o.sweat?'M41 79Q45 75 49 79T57 79':MOUTH[(i*2+(i/5|0))%5]}" stroke="#2a1310" stroke-width="3" stroke-linecap="round" fill="none"/>${o.sweat?'<path d="M87 34C93 42 94 46 90 49C86 51 82 48 83 44Z" fill="#6fb5e8"/>':''}`;
+  const ant=o.bot?'<path d="M50 12V-9" stroke="#2a1310" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="-12" r="7" fill="#6fb5e8" stroke="#2a1310" stroke-width="3"/>':'';
+  return`<svg viewBox="0 0 100 100" aria-hidden="true">${ant}<ellipse cx="54" cy="60" rx="48" ry="44" fill="#6b3d0c" opacity=".38"/>${f==null?top:`<g mask="url(#m2)"><path d="${BODY}" fill="${FILL[f]}" stroke="#ffeccb" stroke-width="7"/>${f===0?'<g fill="#e58a5c"><circle cx="72" cy="30" r="3"/><circle cx="60" cy="22" r="2.4"/><circle cx="84" cy="50" r="2.6"/></g><g fill="#7da02f"><rect x="76" y="38" width="5" height="3" rx="1"/><rect x="64" y="28" width="4" height="3" rx="1"/><rect x="50" y="17" width="4" height="3" rx="1"/></g>':f===2?'<g fill="#e9d8b6"><circle cx="70" cy="32" r="2"/><circle cx="80" cy="44" r="2.4"/><circle cx="58" cy="21" r="1.8"/></g>':'<g fill="#6b2b43"><circle cx="70" cy="32" r="2.4"/><circle cx="82" cy="46" r="2"/></g>'}</g><g mask="url(#m1)">${top}</g>`}</svg>`};
+const pos=(i,n)=>{const a=(i/n*360-90)*Math.PI/180;return[50+34*Math.cos(a),48.5+34*Math.sin(a)]};
+const toward=(p,q)=>{const x=q[0]-p[0],y=q[1]-p[1],d=Math.hypot(x,y)||1;return[+(x/d*4).toFixed(1),+(y/d*4.4).toFixed(1)]};

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>谁是卧底</title>
+<meta name="description" content="谁是卧底，各用各的手机。扫码进房，看词、发言计时、暗投、开票都自动同步。3 到 16 人。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8321a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="fl"><circle cx="200" cy="200" r="165"/></clipPath>
+<pattern id="wv" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" style="fill:var(--bam2)"/><rect x="1" y="1" width="12" height="26" rx="2" style="fill:var(--bam)"/><rect x="15" y="1" width="12" height="12" rx="2" style="fill:var(--bam)"/><rect x="15" y="15" width="12" height="12" rx="2" style="fill:var(--floor)"/></pattern>
+<mask id="m1" maskUnits="userSpaceOnUse" x="-20" y="-30" width="150" height="150"><rect x="-20" y="-30" width="150" height="150" fill="#fff"/><circle cx="88" cy="14" r="27"/><circle cx="63" cy="-1" r="20"/><circle cx="103" cy="42" r="19"/></mask>
+<mask id="m2" maskUnits="userSpaceOnUse" x="-20" y="-30" width="150" height="150"><rect x="-20" y="-30" width="150" height="150" fill="#fff"/><circle cx="97" cy="3" r="20"/><circle cx="70" cy="-10" r="15"/><circle cx="111" cy="34" r="13"/></mask>
+<symbol id="steamer" viewBox="0 0 400 400" overflow="visible">
+<circle cx="205" cy="212" r="194" style="fill:var(--shade)"/><circle cx="200" cy="200" r="195" style="fill:var(--bam2)"/><circle cx="198" cy="197" r="191" style="fill:var(--bam)"/>
+<g fill="none" style="stroke:var(--bam2)" stroke-width="2.5"><circle cx="200" cy="200" r="184"/><circle cx="200" cy="200" r="177"/></g>
+<circle cx="200" cy="200" r="170" style="fill:var(--bam3)"/><g clip-path="url(#fl)"><rect width="400" height="400" y="6" style="fill:var(--floor)"/><path d="M0 62H400M0 92H400M0 122H400M0 152H400M0 182H400M0 212H400M0 242H400M0 272H400M0 302H400M0 332H400" style="stroke:var(--bam3)" stroke-width="5"/><path d="M0 66H400M0 96H400M0 126H400M0 156H400M0 186H400M0 216H400M0 246H400M0 276H400M0 306H400M0 336H400" style="stroke:var(--bam)" stroke-width="2"/></g>
+<g style="fill:var(--bam3)"><path d="M193 3h14v29h-14zM193 368h14v29h-14zM3 193h29v14H3zM368 193h29v14h-29z"/></g><g style="stroke:var(--bam)" stroke-width="2"><path d="M193 11h14M193 18h14M193 25h14M193 376h14M193 383h14M193 390h14M11 193v14M18 193v14M25 193v14M376 193v14M383 193v14M390 193v14"/></g>
+</symbol>
+<symbol id="lid" viewBox="0 0 400 400" overflow="visible">
+<circle cx="207" cy="214" r="195" style="fill:var(--shade)"/><circle cx="200" cy="200" r="197" style="fill:var(--bam3)"/><circle cx="198" cy="196" r="193" style="fill:var(--bam)"/><circle cx="200" cy="200" r="174" style="fill:var(--bam3)"/><circle cx="200" cy="200" r="170" fill="url(#wv)"/>
+<path d="M200 30A170 170 0 0 1 370 200A170 170 0 0 1 200 370A200 200 0 0 0 330 200A200 200 0 0 0 200 30Z" style="fill:var(--bam3)" opacity=".28"/>
+<path d="M150 118C150 70 250 70 250 118" fill="none" style="stroke:var(--bam3)" stroke-width="22" stroke-linecap="round"/><path d="M150 114C150 66 250 66 250 114" fill="none" style="stroke:var(--bam)" stroke-width="13" stroke-linecap="round"/>
+</symbol></defs></svg>
+<header><button class="home" data-a="home">谁是卧底</button><button class="rc" data-a="invite" id="rc" hidden></button><button data-a="rules">规则</button></header>
+<main id="app"></main>
+<div class="net" id="net" role="status"></div>
+<dialog id="dlg" aria-labelledby="rt"><h2 id="rt">怎么玩</h2><ol>
+<li>大多数人是平民，拿到同一个词；卧底拿到一个很像的词。没人知道自己是哪边。</li>
+<li>白板没有词，只能边听边装。第一个发言的不会是白板。</li>
+<li>看词、发言、投票、开票都有倒计时，时间到自动往下走。投票时选了人没点确认也算数，没选就是弃票。</li>
+<li>轮流用一句话描述自己的词。不能说出词里的字，也不能重复别人说过的。</li>
+<li>说完一圈，每个人在自己手机上暗投。全部投完才开票，开票时公开谁投了谁。</li>
+<li>票最多的人出局并亮明身份。平票的人再说一次、再投一次，由其他人投；还平票就没人出局。</li>
+<li>白板出局时可以猜一次平民词，猜中直接赢。</li>
+<li>卧底和白板全部出局，平民赢；卧底和白板的人数追平平民，卧底赢。</li>
+<li>积分：平民赢，每个平民 1 分；卧底或白板赢，赢的人每人 3 分。</li></ol>
+<button class="b" data-a="close">知道了</button></dialog>
+<dialog id="inv" aria-labelledby="it"><h2 id="it">叫人进来</h2><div class="join" id="invb"></div><p style="margin:12px 0;text-align:center">现在进来的人先围观，下一局上桌。</p><button class="b" data-a="close">关上</button></dialog>
+<dialog id="num" aria-labelledby="nt"><h2 id="nt">选你的号码</h2><p>空着的直接拿；点别人的号，就和他对换。</p><div class="nums" id="numb"></div><button class="b" data-a="close">不改了</button></dialog>
+<script src="qrcode.js"></script>
+<script src="bun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

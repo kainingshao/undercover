@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // 部署后的地址是 https://<name>.<你的子域>.workers.dev
+  "name": "wodi",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  // 免费套餐只支持 SQLite 存储的 Durable Object
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}
