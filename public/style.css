@@ -1,13 +1,14 @@
 /* 红桌面 + 竹蒸笼 + 白包子；蓝色只给卧底和“被盯上的人” */
-:root{color-scheme:light dark;--bg:light-dark(#c8321a,#4a130b);--shade:light-dark(#a02410,#330b05);--cream:#fff6e6;--ink:#2a1310;--bam:light-dark(#edbb62,#d3a04c);--bam2:light-dark(#c98d38,#a87127);--bam3:light-dark(#9a6420,#774a14);--floor:light-dark(#d9a24b,#b27f35);--paper:light-dark(#fff9ee,#efdfc2);--rule:light-dark(#e2cfae,#cbb48c);--mute:#6d4b3d;--blue:#1f45ae;--disp:"Baloo 2","ZCOOL KuaiLe","Yuanti SC","PingFang SC","Noto Sans SC",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 不用 light-dark()、color-mix()：旧安卓浏览器和 App 内置浏览器不认识，会让底色全部变透明 */
+:root{color-scheme:light dark;--bg:#c8321a;--shade:#a02410;--cream:#fff6e6;--ink:#2a1310;--bam:#edbb62;--bam2:#c98d38;--bam3:#9a6420;--floor:#d9a24b;--paper:#fff9ee;--rule:#e2cfae;--mute:#6d4b3d;--blue:#1f45ae;--disp:"Baloo 2","ZCOOL KuaiLe","Yuanti SC","PingFang SC","Noto Sans SC",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#4a130b;--shade:#330b05;--bam:#d3a04c;--bam2:#a87127;--bam3:#774a14;--floor:#b27f35;--paper:#efdfc2;--rule:#cbb48c}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0;outline:0;text-wrap:balance}
 p{margin:0}button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--cream);outline-offset:3px}h1:focus-visible{outline:0}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}h1:focus-visible,h2:focus-visible{outline:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{display:flex;align-items:center;gap:6px;height:48px;padding-inline:max(12px,calc(50vw - 500px));position:relative;z-index:5}
@@ -22,7 +23,7 @@ h1{font-size:clamp(30px,8.6vw,40px);text-align:center}
 .b{min-height:54px;border:0;border-radius:16px;background:var(--bam);color:var(--ink);font:21px/1.15 var(--disp);padding:8px 14px;box-shadow:0 4px 0 var(--bam3)}
 .b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bam3)}
 .b:disabled{opacity:.45;cursor:default;transform:none}
-.g{min-height:48px;border:2px solid color-mix(in srgb,var(--cream) 60%,transparent);border-radius:14px;background:none;padding:6px 12px;color:var(--cream);font-weight:600}
+.g{min-height:48px;border:2px solid rgba(255,246,230,.6);border-radius:14px;background:none;padding:6px 12px;color:var(--cream);font-weight:600}
 .g:active{background:var(--shade)}
 
 /* 蒸笼 */
@@ -36,16 +37,17 @@ h1{font-size:clamp(30px,8.6vw,40px);text-align:center}
 .seat.out{opacity:.92}.seat:disabled{cursor:default}
 button.seat:not(:disabled):active svg{transform:scale(.94)}
 .mid{position:absolute;left:50%;top:50%;width:41%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-content:center;text-align:center;border:0;padding:4%;line-height:1.25}
-.mid b{font:clamp(22px,8.5cqw,40px)/1.1 var(--disp);overflow-wrap:anywhere}
+.mid b{font:30px/1.1 var(--disp);font-size:clamp(22px,8.5cqw,40px);overflow-wrap:anywhere}
 .mid small{font-size:13px;color:var(--mute)}
-.mid .num{font-size:clamp(40px,15cqw,68px);font-variant-numeric:tabular-nums}
+.mid .num{font-size:54px;font-size:clamp(40px,15cqw,68px);font-variant-numeric:tabular-nums}
 
 /* 揭盖看词 */
 .lb .mid{width:66%}
-.lb .word{font-family:var(--disp);line-height:1.12;font-size:calc(var(--fs,16)*1cqw)}
+.lb .word{font-family:var(--disp);line-height:1.12;font-size:calc(var(--fs,16)*3.4px)}
+@supports(width:1cqw){.lb .word{font-size:calc(var(--fs,16)*1cqw)}}
 .lid{position:absolute;inset:0;border:0;background:none;padding:0;transition:transform .26s cubic-bezier(.3,.9,.4,1);z-index:3;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .lid svg{width:100%;height:100%;display:block;overflow:visible}
-.lid span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--paper);color:var(--ink);padding:8px 20px;font:clamp(24px,8.4cqw,38px)/1.2 var(--disp);max-width:74%;overflow-wrap:anywhere;box-shadow:3px 4px 0 var(--bam3)}
+.lid span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--paper);color:var(--ink);padding:8px 20px;font:30px/1.2 var(--disp);font-size:clamp(24px,8.4cqw,38px);max-width:74%;overflow-wrap:anywhere;box-shadow:3px 4px 0 var(--bam3)}
 .up .lid{transform:translate(46%,-70%) rotate(16deg)}
 .hold{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-height:68px;font-size:25px}
 .dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
@@ -87,7 +89,7 @@ textarea{min-height:120px;margin-bottom:8px;resize:vertical;line-height:1.6}
 .bar i{height:20px;background:var(--ink);border-radius:0 10px 10px 0;min-width:4px}.bar.top i{background:var(--blue)}
 .bar b{font:22px/1 var(--disp);text-align:right}
 .big{width:min(62vw,280px)!important;margin:4px auto 0}.big svg{width:100%;display:block;overflow:visible}
-.ws b{font-size:clamp(20px,7cqw,32px)}.ws .u{color:var(--blue)}.ws b+small{margin-top:6px}
+.ws b{font-size:25px;font-size:clamp(20px,7cqw,32px)}.ws .u{color:var(--blue)}.ws b+small{margin-top:6px}
 .who{display:grid;grid-template-columns:40px 1fr auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1.5px dashed var(--rule)}
 .who:last-child{border:0}.who svg{width:40px;display:block;overflow:visible}.who .r1{color:var(--blue);font-weight:700}.who small{color:var(--mute);font-size:14px;min-width:3.6em;text-align:right}
 dialog{border:0;border-radius:10px;background:var(--paper);color:var(--ink);max-width:460px;width:calc(100vw - 32px);padding:20px;max-height:86vh;overflow:auto}
@@ -127,9 +129,11 @@ header .rc{font:18px var(--disp);letter-spacing:.06em}
 .ppl .mine{inset:-6px 0;width:100%;height:auto;z-index:3;border-radius:12px}.ppl u{font-weight:600}
 dialog :focus-visible{outline-color:var(--blue)}
 /* 机器人说的话 */
-.mid .say{font-size:clamp(18px,6.2cqw,28px);line-height:1.25;text-wrap:balance}
+.mid .say{font-size:22px;font-size:clamp(18px,6.2cqw,28px);line-height:1.25;text-wrap:balance}
 /* 最后 5 秒 */
 .mid .hot{color:#b3170b}.two>:last-child:nth-child(odd){grid-column:1/-1}
 /* 每一步的倒计时 */
 .cd{font:700 22px/1 var(--disp);font-variant-numeric:tabular-nums;display:inline-block;min-width:1.3em;text-align:center}.sub .cd.hot{color:var(--bam)}.slip .cd.hot{color:#b3170b}
 .g:disabled{opacity:.4;cursor:default}
+/* 规则较长时，“知道了”一直留在底部 */
+#dlg{padding-bottom:0}#dlg .b{position:sticky;bottom:14px;margin-bottom:20px}

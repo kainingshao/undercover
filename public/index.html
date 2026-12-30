@@ -6,6 +6,7 @@
 <meta name="description" content="谁是卧底，各用各的手机。扫码进房，看词、发言计时、暗投、开票都自动同步。3 到 16 人。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c8321a">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=ZCOOL+KuaiLe&display=swap">
@@ -31,7 +32,7 @@
 <header><button class="home" data-a="home">谁是卧底</button><button class="rc" data-a="invite" id="rc" hidden></button><button data-a="rules">规则</button></header>
 <main id="app"></main>
 <div class="net" id="net" role="status"></div>
-<dialog id="dlg" aria-labelledby="rt"><h2 id="rt">怎么玩</h2><ol>
+<dialog id="dlg" aria-labelledby="rt"><h2 id="rt" tabindex="-1" autofocus>怎么玩</h2><ol>
 <li>大多数人是平民，拿到同一个词；卧底拿到一个很像的词。没人知道自己是哪边。</li>
 <li>白板没有词，只能边听边装。第一个发言的不会是白板。</li>
 <li>看词、发言、投票、开票都有倒计时，时间到自动往下走。投票时选了人没点确认也算数，没选就是弃票。</li>

@@ -198,7 +198,7 @@ const joinCode = async code => { if (!/^\d{4}$/.test(code)) throw new Error('房
 const put = async el => { try { await navigator.clipboard.writeText(link()); el.textContent = '已复制'; } catch { toast(link(), 6000); } html = ''; };
 const A = {
   home() { if (V && (V.phase === 'lobby' || V.phase === 'end')) scrollTo(0, 0); },
-  rules() { $('#dlg').showModal(); }, close(v, k, el) { el.closest('dialog').close(); },
+  rules() { $('#dlg').showModal(); $('#dlg').scrollTop = 0; }, close(v, k, el) { el.closest('dialog').close(); },
   invite() { $('#invb').innerHTML = invite(); $('#inv').showModal(); },
   number() { $('#numb').innerHTML = numbers(); $('#num').showModal(); },
   takeno(v) { $('#num').close(); if (+v !== myNo(V)) { asked = +v; send({ t: 'no', v: +v }); } },
